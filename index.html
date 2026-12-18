@@ -3,418 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sedang Pemeliharaan</title>
+  <title>Sedang Maintenance — System Under Maintenance</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-paper: #F7F6F2;
-      --surface: #FFFFFF;
-      --ink: #141413;
-      --muted: #5C5B57;
-      --border: #E4E2DC;
-      --accent: #FF4F17;
-    }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-paper);
-      color: var(--ink);
-      overflow-x: hidden;
+      font-family: 'JetBrains Mono', 'Inter', monospace;
+      background-color: #f8fafc;
+      background-image: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f5f9 100%);
+      color: #111827;
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-display {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      letter-spacing: -0.03em;
+    .icon-box-shadow {
+      box-shadow: 0 18px 38px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
     }
 
-    .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
+    @keyframes slowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
-    /* Subtle tactile noise grain */
-    .paper-grain {
-      background-image: radial-gradient(rgba(20, 20, 19, 0.06) 1px, transparent 0);
-      background-size: 20px 20px;
-    }
-
-    /* Bento card elevation */
-    .bento-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(20, 20, 19, 0.03);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
-    }
-
-    .bento-card:hover {
-      border-color: #CFCBC2;
-    }
-
-    /* Animated status ticker */
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 26s linear infinite;
-    }
-
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
-
-    @keyframes blinkCursor {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    .cursor-blink {
-      animation: blinkCursor 1s infinite;
-    }
-
-    /* System repair schematic animations */
-    @keyframes packetFlow {
-      0% { stroke-dashoffset: 36; }
-      100% { stroke-dashoffset: 0; }
-    }
-
-    @keyframes scanSweep {
-      0% { transform: translateY(-100%); opacity: 0; }
-      20% { opacity: 0.7; }
-      80% { opacity: 0.7; }
-      100% { transform: translateY(220%); opacity: 0; }
-    }
-
-    @keyframes nodePulse {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
-      50% { transform: scale(1.16); opacity: 1; }
-    }
-
-    @keyframes eqBar {
-      0%, 100% { transform: scaleY(0.35); }
-      50% { transform: scaleY(1); }
-    }
-
-    .animate-packet {
-      stroke-dasharray: 6 6;
-      animation: packetFlow 1.2s linear infinite;
-    }
-
-    .animate-packet-reverse {
-      stroke-dasharray: 6 6;
-      animation: packetFlow 1.5s linear infinite reverse;
-    }
-
-    .animate-scan {
-      animation: scanSweep 3.2s ease-in-out infinite;
-    }
-
-    .animate-node {
+    .gear-spin {
       transform-origin: center;
-      animation: nodePulse 2.4s ease-in-out infinite;
-    }
-
-    .eq-bar {
-      transform-origin: bottom;
-      animation: eqBar 1.1s ease-in-out infinite;
+      animation: slowSpin 12s linear infinite;
     }
   </style>
 </head>
-<body class="paper-grain min-h-screen flex flex-col justify-between selection:bg-[#FF4F17] selection:text-white">
+<body class="min-h-screen flex flex-col justify-between px-6 py-12 selection:bg-amber-200 selection:text-slate-900">
 
-  <!-- Top Utility Bar -->
-  <header class="w-full max-w-5xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between gap-4">
-    <div class="flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-[#141413] text-[#F7F6F2] flex items-center justify-center font-display font-extrabold text-sm tracking-tight">
-        <span id="brand-initial">FS</span><span class="text-[#FF4F17]">.</span>
+  <div aria-hidden="true"></div>
+
+  <main class="w-full max-w-xl mx-auto flex flex-col items-center text-center my-auto">
+
+    <!-- Floating White Icon Card with Gear Badge -->
+    <div class="relative mb-8">
+      <div class="w-24 h-24 sm:w-[104px] sm:h-[104px] rounded-[26px] bg-white icon-box-shadow border border-slate-100 flex items-center justify-center">
+        <!-- Orange Laptop with Code Brackets Icon -->
+        <svg class="w-12 h-12 sm:w-[52px] sm:h-[52px]" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Screen Frame -->
+          <rect x="10" y="10" width="28" height="20" rx="3.5" stroke="#F59E0B" stroke-width="3.4" />
+          <!-- Left Code Bracket -->
+          <path d="M21 17L17.5 20L21 23" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Right Code Bracket -->
+          <path d="M27 17L30.5 20L27 23" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Laptop Base -->
+          <path d="M6.5 34.5H41.5" stroke="#F59E0B" stroke-width="3.6" stroke-linecap="round" />
+        </svg>
       </div>
-      <div class="flex items-baseline gap-2.5">
-        <span id="brand-name" class="font-display font-bold text-base sm:text-lg text-[#141413]">FacilityServices</span>
-        <span class="hidden sm:inline-block text-xs font-mono-code text-[#5C5B57] bg-[#ECEAE4] px-2 py-0.5 rounded-md">
-          v1.0.0-rollout
-        </span>
+
+      <!-- Bottom-Right Dark Gear Badge -->
+      <div class="absolute -bottom-2 -right-2 w-10 h-10 rounded-full bg-[#1E2532] border-[3.5px] border-white shadow-md flex items-center justify-center">
+        <svg class="w-[18px] h-[18px] text-white gear-spin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+        </svg>
       </div>
     </div>
 
-    <div class="flex items-center gap-2.5">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E4E2DC] text-xs font-medium text-[#141413]">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4F17] opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-[#FF4F17]"></span>
-        </span>
-        <span>Maintenance</span>
-      </div>
-
+    <!-- Status Pill Badge -->
+    <div class="mb-5">
+      <span class="inline-block px-5 py-1.5 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#B45309] text-[11px] sm:text-xs font-bold tracking-[0.12em] uppercase">
+        SYSTEM UNDER MAINTENANCE
+      </span>
     </div>
-  </header>
 
-  <!-- Main Bento Layout -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-4 sm:py-8 flex flex-col justify-center">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+    <!-- Main Heading -->
+    <h1 class="text-3xl sm:text-[40px] font-extrabold tracking-tight text-[#111827] leading-tight mb-5">
+      Sedang <span class="text-[#F59E0B]">Maintenance</span>
+    </h1>
 
-      <!-- Left Main Editorial Card (7 cols) -->
-      <section class="lg:col-span-7 bento-card rounded-3xl p-6 sm:p-9 flex flex-col justify-between">
+    <!-- Description Paragraph -->
+    <p class="text-[#526071] text-sm sm:text-[15.5px] leading-[1.85] max-w-[500px] mb-8">
+      Mohon maaf layanan website sedang dinonaktifkan sementara karena sistem dalam tahap pemeliharaan.
+    </p>
+
+    <!-- Contact Support Card -->
+    <div class="w-full max-w-md rounded-2xl bg-white/80 backdrop-blur-sm border border-slate-200/80 px-5 py-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 text-left">
+        <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-[#F59E0B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </div>
         <div>
-          <div class="inline-flex items-center gap-2 text-xs font-mono-code uppercase tracking-wider text-[#FF4F17] font-semibold mb-4">
-            <span>HTTP 503</span>
-            <span class="text-[#CFCBC2]">/</span>
-            <span>PEMELIHARAAN</span>
-          </div>
-
-          <h1 id="main-title" class="font-display text-3xl sm:text-[42px] font-extrabold text-[#141413] leading-[1.12] mb-4">
-            Kami sedang merapikan mesin di balik layar.
-          </h1>
-
-          <p id="main-description" class="text-[#5C5B57] text-sm sm:text-base leading-relaxed max-w-xl mb-8">
-            Server utama sedang menjalani migrasi database dan pembaruan keamanan berkala. Semua data akun Anda tetap aman dan layanan akan kembali normal setelah perbaikan selesai.
-          </p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Kebutuhan Lebih Lanjut</p>
+          <a href="mailto:support@domainanda.com" class="text-xs sm:text-sm font-semibold text-slate-800 hover:text-[#D97706] transition-colors">
+            linuxgeeks666@gmail.com
+          </a>
         </div>
-
-        <!-- Notify Form -->
-        <div class="pt-6 border-t border-[#E4E2DC]">
-          <label for="notify-email" class="block text-xs font-semibold text-[#141413] mb-2">
-            Mau dikabari begitu website kembali online?
-          </label>
-          <form id="notify-form" class="flex flex-col sm:flex-row gap-2.5">
-            <input
-              id="notify-email"
-              type="email"
-              required
-              placeholder="nama@email.com"
-              class="flex-1 bg-[#F7F6F2] border border-[#DCD9D0] focus:border-[#141413] focus:bg-white rounded-xl px-4 py-2.5 text-sm text-[#141413] placeholder-[#8C8A84] focus:outline-none transition"
-            />
-            <button type="submit" class="bg-[#FF4F17] hover:bg-[#E0400E] text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer shrink-0">
-              Kirim Notifikasi
-            </button>
-          </form>
-
-          <!-- Feedback Message -->
-          <div id="feedback-banner" class="hidden mt-3 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 font-medium"></div>
-        </div>
-      </section>
-
-      <!-- Right Column Stack (5 cols) -->
-      <div class="lg:col-span-5 flex flex-col gap-4 sm:gap-5">
-
-        <!-- System Repair Live Animation Card (Replaces Countdown) -->
-        <section class="bg-[#141413] text-[#F7F6F2] rounded-3xl p-6 sm:p-7 shadow-sm relative overflow-hidden">
-          <!-- Subtle scanning beam -->
-          <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FF4F17]/10 to-transparent animate-scan"></div>
-
-          <div class="relative z-10 flex items-center justify-between mb-4">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#FF4F17] animate-pulse"></span>
-              <span class="text-xs font-mono-code uppercase tracking-wider text-[#D4D2CC]">Perbaikan Sistem Aktif</span>
-            </div>
-            <button id="refresh-status-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#F7F6F2]/85 hover:text-white bg-white/10 hover:bg-white/15 px-2.5 py-1 rounded-lg transition cursor-pointer">
-              <svg id="refresh-icon" class="w-3.5 h-3.5 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                <path d="M3 3v5h5" />
-                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-                <path d="M16 16h5v5" />
-              </svg>
-              Cek Status
-            </button>
-          </div>
-
-          <!-- Interactive SVG Server & Diagnostic Telemetry Box -->
-          <div class="relative z-10 bg-[#1B1B19] border border-white/10 rounded-2xl p-4">
-            <svg class="w-full h-28" viewBox="0 0 320 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animasi perbaikan node server dan database">
-              <!-- Grid dots background -->
-              <pattern id="diagGrid" width="16" height="16" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="0.8" fill="rgba(255,255,255,0.08)" />
-              </pattern>
-              <rect width="320" height="110" fill="url(#diagGrid)" />
-
-              <!-- Connecting Data Lines -->
-              <line x1="74" y1="55" x2="142" y2="55" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
-              <line x1="74" y1="55" x2="142" y2="55" stroke="#FF4F17" stroke-width="2" class="animate-packet" />
-
-              <line x1="178" y1="55" x2="246" y2="55" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
-              <line x1="178" y1="55" x2="246" y2="55" stroke="#34D399" stroke-width="2" class="animate-packet-reverse" />
-
-              <!-- Left Node: API Gateway -->
-              <g>
-                <rect x="24" y="33" width="50" height="44" rx="11" fill="#242421" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-                <path d="M41 49H57M41 55H52M41 61H55" stroke="#A3A19B" stroke-width="2" stroke-linecap="round" />
-                <circle cx="65" cy="41" r="3" fill="#34D399" />
-                <text x="49" y="92" text-anchor="middle" fill="#8C8A84" font-size="9" font-family="JetBrains Mono, monospace">GATEWAY</text>
-              </g>
-
-              <!-- Center Node: Core Engine Repairing -->
-              <g class="animate-node">
-                <rect x="134" y="27" width="52" height="56" rx="14" fill="#291A15" stroke="#FF4F17" stroke-width="1.8" />
-                <!-- Wrench / Code repair symbol -->
-                <path d="M153 48L147 55L153 62M167 48L173 55L167 62M162 46L158 64" stroke="#FF4F17" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              </g>
-              <text x="160" y="96" text-anchor="middle" fill="#FF4F17" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace">PATCHING</text>
-
-              <!-- Right Node: Database Cluster -->
-              <g>
-                <rect x="246" y="33" width="50" height="44" rx="11" fill="#242421" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-                <ellipse cx="271" cy="47" rx="10" ry="3.5" stroke="#A3A19B" stroke-width="1.7" />
-                <path d="M261 47V55C261 56.9 265.5 58.5 271 58.5C276.5 58.5 281 56.9 281 55V47" stroke="#A3A19B" stroke-width="1.7" />
-                <path d="M261 55V62C261 63.9 265.5 65.5 271 65.5C276.5 65.5 281 63.9 281 62V55" stroke="#A3A19B" stroke-width="1.7" />
-                <circle cx="287" cy="41" r="3" fill="#FF4F17" />
-                <text x="271" y="92" text-anchor="middle" fill="#8C8A84" font-size="9" font-family="JetBrains Mono, monospace">DB-SYNC</text>
-              </g>
-            </svg>
-
-            <!-- Live Diagnostic Stream Line -->
-            <div class="mt-2 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] font-mono-code">
-              <div class="flex items-center gap-1.5 text-[#D4D2CC] truncate">
-                <span class="text-[#FF4F17]">$</span>
-                <span id="live-repair-cmd" class="truncate">rebuilding database indexes...</span>
-              </div>
-              <div class="flex items-end gap-0.5 h-3 shrink-0" aria-hidden="true">
-                <span class="w-1 h-3 bg-[#FF4F17] rounded-xs eq-bar" style="animation-delay: 0s"></span>
-                <span class="w-1 h-3 bg-[#FF4F17] rounded-xs eq-bar" style="animation-delay: 0.2s"></span>
-                <span class="w-1 h-3 bg-[#FF4F17] rounded-xs eq-bar" style="animation-delay: 0.4s"></span>
-                <span class="w-1 h-3 bg-[#FF4F17] rounded-xs eq-bar" style="animation-delay: 0.15s"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Progress Bar -->
-          <div class="relative z-10 mt-5 pt-4 border-t border-white/10">
-            <div class="flex items-center justify-between text-xs mb-2">
-              <span class="text-[#A3A19B]">Progres pengerjaan</span>
-              <span id="progress-percent" class="font-mono-code font-bold text-[#FF4F17]">72%</span>
-            </div>
-            <div class="w-full h-2 bg-[#262623] rounded-full overflow-hidden">
-              <div id="progress-bar" class="h-full bg-[#FF4F17] rounded-full transition-all duration-500" style="width: 72%"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Live Engineering Log Card -->
-        <section class="bento-card rounded-3xl p-5 sm:p-6 flex-1 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#141413]">Catatan Teknis</span>
-            <span class="text-[11px] font-mono-code text-[#5C5B57]">WIB (UTC+7)</span>
-          </div>
-
-          <ul class="space-y-3 text-xs sm:text-sm">
-            <li class="flex items-start gap-3">
-              <span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <div class="flex-1 flex items-baseline justify-between gap-2">
-                <span class="text-[#141413] font-medium">Snapshot & backup database</span>
-                <span class="font-mono-code text-[11px] text-[#8C8A84]">Selesai</span>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-0.5 w-4 h-4 rounded-full bg-orange-100 text-[#FF4F17] flex items-center justify-center shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#FF4F17] animate-ping"></span>
-              </span>
-              <div class="flex-1 flex items-baseline justify-between gap-2">
-                <span class="text-[#141413] font-semibold">Migrasi indeks & cache server<span class="cursor-blink">_</span></span>
-                <span class="font-mono-code text-[11px] text-[#FF4F17] font-semibold">Berjalan</span>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-0.5 w-4 h-4 rounded-full bg-[#ECEAE4] text-[#8C8A84] flex items-center justify-center shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#8C8A84]"></span>
-              </span>
-              <div class="flex-1 flex items-baseline justify-between gap-2">
-                <span class="text-[#5C5B57]">Verifikasi endpoint & buka akses</span>
-                <span class="font-mono-code text-[11px] text-[#8C8A84]">Antrean</span>
-              </div>
-            </li>
-          </ul>
-        </section>
-
       </div>
+
+      <button type="button" id="copyEmailBtn" data-email="support@domainanda.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs font-medium transition-all cursor-pointer">
+        <svg id="copyIcon" class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <span id="copyBtnText">Salin Email</span>
+      </button>
     </div>
 
-    <!-- Subtle Marquee Ticker -->
-    <div class="mt-5 bento-card rounded-2xl py-2.5 overflow-hidden select-none">
-      <div class="marquee-track text-xs font-mono-code text-[#5C5B57]">
-        <span class="mx-6">● DATA PENGGUNA AMAN & TERENKRIPSI</span>
-        <span class="mx-6">● PENINGKATAN KECEPATAN RESPON API</span>
-        <span class="mx-6">● LAYANAN AKAN KEMBALI OTOMATIS SETELAH PERBAIKAN SISTEM SELESAI</span>
-        <span class="mx-6">● DATA PENGGUNA AMAN & TERENKRIPSI</span>
-        <span class="mx-6">● PENINGKATAN KECEPATAN RESPON API</span>
-        <span class="mx-6">● LAYANAN AKAN KEMBALI OTOMATIS SETELAH PERBAIKAN SISTEM SELESAI</span>
-      </div>
-    </div>
   </main>
 
-  <!-- Minimalist Footer -->
-  <footer class="w-full max-w-5xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#5C5B57]">
-    <div>
-      Pertanyaan mendesak? Email ke
-      <a id="support-email-link" href="mailto:halo@domainanda.id" class="text-[#141413] font-semibold underline decoration-[#FF4F17] decoration-2 underline-offset-4 hover:text-[#FF4F17] transition">linuxgeeks666@gmail.com</a>
-    </div>
-    <div id="footer-copy">© 2026 OF_Creative_Development</div>
+  <!-- Footer Copyright -->
+  <footer class="w-full max-w-xl mx-auto pt-10 text-center">
+    <p class="text-xs text-slate-400">
+      &copy; <span id="copyrightYear">2026</span> OF_CREATIVE_DEVELOPMENT. All rights reserved.
+    </p>
   </footer>
 
   <script>
-    (function () {
-      // Cycling diagnostic repair commands
-      const repairSteps = [
-        'rebuilding database indexes...',
-        'verifying SSL & API gateway...',
-        'flushing edge cache nodes...',
-        'applying security patches...',
-        'syncing replica storage...'
-      ];
-      let stepIdx = 0;
-      const liveCmdEl = document.getElementById('live-repair-cmd');
+    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
-      setInterval(() => {
-        stepIdx = (stepIdx + 1) % repairSteps.length;
-        liveCmdEl.textContent = repairSteps[stepIdx];
-      }, 2800);
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
 
-      const feedbackBanner = document.getElementById('feedback-banner');
-      let feedbackTimeout = null;
+    copyBtn.addEventListener('click', () => {
+      const email = copyBtn.getAttribute('data-email');
+      const fallbackCopy = () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      };
 
-      function showFeedback(message, type) {
-        clearTimeout(feedbackTimeout);
-        feedbackBanner.textContent = message;
-        feedbackBanner.className = 'mt-3 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 font-medium ';
-        if (type === 'success') {
-          feedbackBanner.className += 'bg-emerald-50 text-emerald-800 border border-emerald-200';
-        } else {
-          feedbackBanner.className += 'bg-[#F7F6F2] text-[#141413] border border-[#DCD9D0]';
-        }
-        feedbackTimeout = setTimeout(() => {
-          feedbackBanner.classList.add('hidden');
-        }, 4500);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
 
-      const notifyForm = document.getElementById('notify-form');
-      const notifyEmailInput = document.getElementById('notify-email');
+      copyBtnText.textContent = 'Tersalin!';
+      copyBtn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
+      copyBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
 
-      notifyForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const email = notifyEmailInput.value.trim();
-        if (!email) return;
-        showFeedback(`Tersimpan. Kami akan mengabari ${email} begitu server kembali online.`, 'success');
-        notifyEmailInput.value = '';
-      });
-
-      const refreshBtn = document.getElementById('refresh-status-btn');
-      const refreshIcon = document.getElementById('refresh-icon');
-      let rotation = 0;
-
-      refreshBtn.addEventListener('click', function () {
-        rotation += 360;
-        refreshIcon.style.transform = `rotate(${rotation}deg)`;
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        showFeedback(`Dicek pukul ${timeStr} WIB — Perbaikan sistem masih berlangsung.`, 'info');
-      });
-
-    })();
+      setTimeout(() => {
+        copyBtnText.textContent = 'Salin Email';
+        copyBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+        copyBtn.classList.add('bg-slate-900', 'hover:bg-slate-800');
+      }, 2000);
+    });
   </script>
+
 </body>
 </html>
